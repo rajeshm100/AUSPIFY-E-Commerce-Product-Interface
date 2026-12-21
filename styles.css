@@ -223,6 +223,46 @@ h1 {
   border-radius: var(--radius);
 }
 
+.add-button {
+  margin-top: 1rem;
+}
+
+#cart-panel:not([hidden]) {
+  margin-bottom: 4rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cart-items {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item p {
+  margin-bottom: 0.5rem;
+}
+
+.cart-item-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-total {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
 @media (max-width: 600px) {
   .intro {
     padding-block: 2.5rem;

@@ -43,9 +43,9 @@ a product category.
 | `#category` | Category select; populated from the catalog and enabled when filtering is initialized. |
 | `#result-count` | Live text describing the number of visible products. |
 | `#product-grid` | Container for rendered product entries. |
-| `#cart-button` | Opens the cart UI; disabled until Step 4. |
+|| `#cart-button` | Toggles the cart panel; reports its state with `aria-expanded`. |
 | `#cart-count` | Total number of units in the cart. |
-| `#cart-panel` | Cart container; hidden until Step 4 implements it. |
+| | `#cart-panel` | Cart container; hidden when closed. |
 
 Use semantic controls and accessible names. Add selectors to this
 contract when later steps need them.

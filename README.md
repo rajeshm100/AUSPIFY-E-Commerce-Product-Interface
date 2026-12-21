@@ -11,8 +11,8 @@ A responsive storefront demo built with plain HTML, CSS, and JavaScript.
 
 ## Screenshots
 
-![E-commerce storefront showing products, search, and shopping cart](screenshot1.png)
-![E-commerce storefront showing products, search, and shopping cart](screenshot2.png)
+![Storefront catalog with product cards and filters](screenshot1.png)
+![Storefront with the shopping cart displayed](screenshot2.png)
 
 ## Links
 
@@ -49,7 +49,9 @@ work, try `python3` instead.
 - Check that search and category filters work together.
 - Add products and verify the cart count and total.
 - Change quantities and remove products.
-- Check keyboard navigation and focus.
+- Confirm out-of-stock products cannot be added.
+- Temporarily use an invalid image path and check the fallback.
+- Check keyboard navigation and visible focus, including after cart changes.
 - Test the layout at desktop and mobile widths.
 - Refresh the page and confirm the cart and filters reset.
 
@@ -59,6 +61,7 @@ work, try `python3` instead.
 - `styles.css` — styling and responsive layouts
 - `js/data.js` — product catalog
 - `js/app.js` — rendering, state, and interactions
+- `images/` — product illustrations
 - `PLAN.md` — build plan and acceptance checklist
 - `CONTRACT.md` — shared data and interface rules
 - `screenshot1.png` — first project screenshot

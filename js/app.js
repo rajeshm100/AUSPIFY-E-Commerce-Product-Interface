@@ -7,6 +7,8 @@ const filterState = {
 
 const cart = [];
 
+const searchInput = document.querySelector("#search");
+const categorySelect = document.querySelector("#category");
 const productGrid = document.querySelector("#product-grid");
 const resultCount = document.querySelector("#result-count");
 
@@ -74,11 +76,58 @@ function createProductEntry(product) {
 function renderProducts(items) {
   productGrid.replaceChildren();
 
-  items.forEach((product) => {
-    productGrid.append(createProductEntry(product));
-  });
+  if (items.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-state";
+    emptyMessage.textContent = "No products found. Try a different search or category.";
+    productGrid.append(emptyMessage);
+  } else {
+    items.forEach((product) => {
+      productGrid.append(createProductEntry(product));
+    });
+  }
 
-  resultCount.textContent = `${items.length} products`;
+  resultCount.textContent = `${items.length} ${items.length === 1 ? "product" : "products"}`;
 }
 
-renderProducts(products); 
+function renderFilteredProducts() {
+  const query = filterState.search.trim().toLowerCase();
+
+  const matches = products.filter((product) => {
+    const matchesSearch = product.name.toLowerCase().includes(query);
+    const matchesCategory = filterState.category === "all"
+      || product.category === filterState.category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  renderProducts(matches);
+}
+
+function populateCategories() {
+  const categories = [...new Set(products.map((product) => product.category))];
+
+  categories.sort().forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categorySelect.append(option);
+  });
+}
+
+searchInput.addEventListener("input", () => {
+  filterState.search = searchInput.value;
+  renderFilteredProducts();
+});
+
+categorySelect.addEventListener("change", () => {
+  filterState.category = categorySelect.value;
+  renderFilteredProducts();
+});
+
+populateCategories();
+searchInput.value = filterState.search;
+categorySelect.value = filterState.category;
+renderFilteredProducts();
+searchInput.disabled = false;
+categorySelect.disabled = false; 

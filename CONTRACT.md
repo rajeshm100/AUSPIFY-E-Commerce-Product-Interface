@@ -39,8 +39,8 @@ a product category.
 
 | Selector | Purpose |
 | --- | --- |
-| `#search` | Search input; disabled until Step 3. |
-| `#category` | Category select; disabled until Step 3. |
+|  `#search` | Search input; enabled when filtering is initialized. |
+| `#category` | Category select; populated from the catalog and enabled when filtering is initialized. |
 | `#result-count` | Live text describing the number of visible products. |
 | `#product-grid` | Container for rendered product entries. |
 | `#cart-button` | Opens the cart UI; disabled until Step 4. |

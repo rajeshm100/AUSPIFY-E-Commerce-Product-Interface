@@ -180,21 +180,41 @@ function createCartButton(text, label, action) {
   return button;
 }
 
+function restoreCartFocus(previousFocus) {
+  if (!previousFocus) return;
+
+  const replacement = [...cartPanel.querySelectorAll("button")].find((button) =>
+    button.dataset.productId === previousFocus.productId
+    && button.dataset.action === previousFocus.action
+  );
+
+  (replacement || cartButton).focus();
+}
+
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   cartCount.textContent = count;
+   const active = document.activeElement;
+  const previousFocus = cartPanel.contains(active) && active.dataset.action
+    ? {
+        productId: active.dataset.productId,
+        action: active.dataset.action
+      }
+    : null;
   cartPanel.replaceChildren();
 
   const heading = document.createElement("h2");
   heading.textContent = "Your cart";
   cartPanel.append(heading);
 
-  if (cart.length === 0) {
-    const emptyMessage = document.createElement("p");
-    emptyMessage.textContent = "Your cart is empty.";
-    cartPanel.append(emptyMessage);
-    return;
-  }
+   if (cart.length === 0) {
+  const emptyMessage = document.createElement("p");
+  emptyMessage.textContent = "Your cart is empty.";
+  cartPanel.append(emptyMessage);
+
+  restoreCartFocus(previousFocus);
+  return;
+}
 
   const list = document.createElement("ul");
   list.className = "cart-items";
@@ -233,6 +253,13 @@ function renderCart() {
       () => removeFromCart(product.id)
     );
 
+  decrease.dataset.productId = product.id;
+    decrease.dataset.action = "decrease";
+    increase.dataset.productId = product.id;
+    increase.dataset.action = "increase";
+    remove.dataset.productId = product.id;
+    remove.dataset.action = "remove";
+
     controls.append(decrease, quantity, increase, remove);
     row.append(description, controls);
     list.append(row);
@@ -244,6 +271,7 @@ function renderCart() {
   total.textContent = `Total: ${formatPrice(totalCents)}`;
 
   cartPanel.append(list, total);
+   restoreCartFocus(previousFocus);
 }
 
 cartButton.addEventListener("click", () => {
@@ -257,6 +285,7 @@ categorySelect.value = filterState.category;
 renderFilteredProducts();
 searchInput.disabled = false;
 categorySelect.disabled = false; 
+
 
 renderCart();
 cartButton.disabled = false;

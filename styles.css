@@ -263,6 +263,17 @@ h1 {
   font-weight: 700;
 }
 
+.cart-item p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .cart-item-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 600px) {
   .intro {
     padding-block: 2.5rem;

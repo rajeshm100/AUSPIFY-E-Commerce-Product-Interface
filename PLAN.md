@@ -14,7 +14,7 @@ This is a frontend demo: there is no checkout, payment, or backend.
 - [x] Step 2: Design product cards and refine listing layouts.
 - [x] Step 3: Implement search and category filtering.
 - [x] Step 4: Implement the shopping cart interface.
-- [ ] Step 5: Polish accessibility, responsiveness, and user experience.
+- [x] Step 5: Polish accessibility, responsiveness, and user experience.
 
 ## File map
 
@@ -32,9 +32,9 @@ This is a frontend demo: there is no checkout, payment, or backend.
 - [x] Users can add products, change quantities, and remove items.
 - [x] Cart count and total stay correct.
 - [x] Empty search and empty cart states are clear.
-- [ ] Layout works on mobile and desktop.
-- [ ] Controls are keyboard accessible and have accessible names.
-- [ ] No framework, build tool, or backend is required.
+- [x] Layout works on mobile and desktop.
+- [x] Controls are keyboard accessible and have accessible names.
+- [x] No framework, build tool, or backend is required.
 
 ## Running locally
 

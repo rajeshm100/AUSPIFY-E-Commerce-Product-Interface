@@ -4,7 +4,7 @@ export const products = [
     name: "Everyday Notebook",
     category: "Stationery",
     priceCents: 1200,
-    image: "",
+    image: "images/notebook.svg",
     inStock: true,
   },
   {
@@ -12,7 +12,7 @@ export const products = [
     name: "Fine Point Pen Set",
     category: "Stationery",
     priceCents: 900,
-    image: "",
+    image: "images/pen-set.svg",
     inStock: true,
   },
   {
@@ -20,7 +20,7 @@ export const products = [
     name: "Ceramic Mug",
     category: "Home",
     priceCents: 1800,
-    image: "",
+    image: "images/mug.svg",
     inStock: true,
   },
   {
@@ -28,7 +28,7 @@ export const products = [
     name: "Small Planter",
     category: "Home",
     priceCents: 2200,
-    image: "",
+    image: "images/planter.svg",
     inStock: false,
   },
   {
@@ -36,7 +36,7 @@ export const products = [
     name: "Canvas Tote",
     category: "Accessories",
     priceCents: 1600,
-    image: "",
+    image: "images/tote.svg",
     inStock: true,
   },
   {
@@ -44,7 +44,7 @@ export const products = [
     name: "Water Bottle",
     category: "Accessories",
     priceCents: 2400,
-    image: "",
+    image: "images/bottle.svg",
     inStock: true,
   },
 ];

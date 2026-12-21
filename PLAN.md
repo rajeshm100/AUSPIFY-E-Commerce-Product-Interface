@@ -1,3 +1,5 @@
+## `PLAN.md`
+ 
 # Task 5: E-Commerce Product Interface
 
 ## Scope
@@ -9,7 +11,7 @@ This is a frontend demo: there is no checkout, payment, or backend.
 
 - [x] Step 0: Agree on the plan and shared contracts.
 - [x] Step 1: Build the page shell and basic product listing.
-- [ ] Step 2: Design product cards and refine listing layouts.
+- [x] Step 2: Design product cards and refine listing layouts.
 - [ ] Step 3: Implement search and category filtering.
 - [ ] Step 4: Implement the shopping cart interface.
 - [ ] Step 5: Polish accessibility, responsiveness, and user experience.
@@ -25,7 +27,7 @@ This is a frontend demo: there is no checkout, payment, or backend.
 
 ## Acceptance checklist
 
-- [ ] Products display with a name, category, price, and image or fallback.
+- [x] Products display with a name, category, price, and image or fallback.
 - [ ] Search and category filtering work together.
 - [ ] Users can add products, change quantities, and remove items.
 - [ ] Cart count and total stay correct.

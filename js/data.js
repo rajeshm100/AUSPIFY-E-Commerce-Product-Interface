@@ -5,7 +5,7 @@ export const products = [
     category: "Stationery",
     priceCents: 1200,
     image: "",
-    inStock: true
+    inStock: true,
   },
   {
     id: "pen-set",
@@ -13,7 +13,7 @@ export const products = [
     category: "Stationery",
     priceCents: 900,
     image: "",
-    inStock: true
+    inStock: true,
   },
   {
     id: "mug",
@@ -21,7 +21,7 @@ export const products = [
     category: "Home",
     priceCents: 1800,
     image: "",
-    inStock: true
+    inStock: true,
   },
   {
     id: "planter",
@@ -29,7 +29,7 @@ export const products = [
     category: "Home",
     priceCents: 2200,
     image: "",
-    inStock: false
+    inStock: false,
   },
   {
     id: "tote",
@@ -37,7 +37,7 @@ export const products = [
     category: "Accessories",
     priceCents: 1600,
     image: "",
-    inStock: true
+    inStock: true,
   },
   {
     id: "bottle",
@@ -45,6 +45,6 @@ export const products = [
     category: "Accessories",
     priceCents: 2400,
     image: "",
-    inStock: true
-  }
+    inStock: true,
+  },
 ];

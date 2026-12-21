@@ -2,7 +2,7 @@ import { products } from "./data.js";
 
 const filterState = {
   search: "",
-  category: "all"
+  category: "all",
 };
 
 const cart = [];
@@ -14,11 +14,12 @@ const resultCount = document.querySelector("#result-count");
 const cartButton = document.querySelector("#cart-button");
 const cartCount = document.querySelector("#cart-count");
 const cartPanel = document.querySelector("#cart-panel");
+const cartStatus = document.querySelector("#cart-status");
 
 function formatPrice(priceCents) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD"
+    currency: "USD",
   }).format(priceCents / 100);
 }
 
@@ -37,9 +38,13 @@ function createProductImage(product) {
   const image = document.createElement("img");
   image.className = "product-image";
   image.alt = product.name;
-  image.addEventListener("error", () => {
-    image.replaceWith(createImageFallback());
-  }, { once: true });
+  image.addEventListener(
+    "error",
+    () => {
+      image.replaceWith(createImageFallback());
+    },
+    { once: true },
+  );
   image.src = product.image;
 
   return image;
@@ -70,7 +75,7 @@ function createProductEntry(product) {
   if (!product.inStock) {
     stock.classList.add("is-out-of-stock");
   }
-   const addButton = document.createElement("button");
+  const addButton = document.createElement("button");
   addButton.type = "button";
   addButton.className = "add-button";
   addButton.textContent = "Add to cart";
@@ -78,7 +83,7 @@ function createProductEntry(product) {
   addButton.setAttribute("aria-label", `Add ${product.name} to cart`);
   addButton.addEventListener("click", () => addToCart(product.id));
 
-   details.append(category, name, price, stock, addButton);
+  details.append(category, name, price, stock, addButton);
   article.append(createProductImage(product), details);
   return article;
 }
@@ -89,7 +94,8 @@ function renderProducts(items) {
   if (items.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.className = "empty-state";
-    emptyMessage.textContent = "No products found. Try a different search or category.";
+    emptyMessage.textContent =
+      "No products found. Try a different search or category.";
     productGrid.append(emptyMessage);
   } else {
     items.forEach((product) => {
@@ -105,8 +111,9 @@ function renderFilteredProducts() {
 
   const matches = products.filter((product) => {
     const matchesSearch = product.name.toLowerCase().includes(query);
-    const matchesCategory = filterState.category === "all"
-      || product.category === filterState.category;
+    const matchesCategory =
+      filterState.category === "all" ||
+      product.category === filterState.category;
 
     return matchesSearch && matchesCategory;
   });
@@ -135,6 +142,16 @@ categorySelect.addEventListener("change", () => {
   renderFilteredProducts();
 });
 
+function announceCartChange(productId) {
+  const product = products.find((item) => item.id === productId);
+  const item = cart.find((entry) => entry.productId === productId);
+  const count = cart.reduce((sum, entry) => sum + entry.quantity, 0);
+
+  cartStatus.textContent = item
+    ? `${product.name} quantity: ${item.quantity}. Cart contains ${count} items.`
+    : `${product.name} removed. Cart contains ${count} items.`;
+}
+
 function addToCart(productId) {
   const product = products.find((item) => item.id === productId);
   if (!product || !product.inStock) return;
@@ -148,6 +165,7 @@ function addToCart(productId) {
   }
 
   renderCart();
+  announceCartChange(productId);
 }
 
 function changeQuantity(productId, change) {
@@ -161,6 +179,7 @@ function changeQuantity(productId, change) {
   }
 
   renderCart();
+  announceCartChange(productId);
 }
 
 function removeFromCart(productId) {
@@ -169,6 +188,7 @@ function removeFromCart(productId) {
 
   cart.splice(index, 1);
   renderCart();
+  announceCartChange(productId);
 }
 
 function createCartButton(text, label, action) {
@@ -183,9 +203,10 @@ function createCartButton(text, label, action) {
 function restoreCartFocus(previousFocus) {
   if (!previousFocus) return;
 
-  const replacement = [...cartPanel.querySelectorAll("button")].find((button) =>
-    button.dataset.productId === previousFocus.productId
-    && button.dataset.action === previousFocus.action
+  const replacement = [...cartPanel.querySelectorAll("button")].find(
+    (button) =>
+      button.dataset.productId === previousFocus.productId &&
+      button.dataset.action === previousFocus.action,
   );
 
   (replacement || cartButton).focus();
@@ -194,27 +215,39 @@ function restoreCartFocus(previousFocus) {
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   cartCount.textContent = count;
-   const active = document.activeElement;
-  const previousFocus = cartPanel.contains(active) && active.dataset.action
-    ? {
-        productId: active.dataset.productId,
-        action: active.dataset.action
-      }
-    : null;
+  const active = document.activeElement;
+  const previousFocus =
+    cartPanel.contains(active) && active.dataset.action
+      ? {
+          productId: active.dataset.productId,
+          action: active.dataset.action,
+        }
+      : null;
   cartPanel.replaceChildren();
 
   const heading = document.createElement("h2");
-  heading.textContent = "Your cart";
-  cartPanel.append(heading);
+heading.textContent = "Your cart";
+heading.tabIndex = -1;
+cartPanel.append(heading);
 
-   if (cart.length === 0) {
-  const emptyMessage = document.createElement("p");
-  emptyMessage.textContent = "Your cart is empty.";
-  cartPanel.append(emptyMessage);
+const closeButton = document.createElement("button");
+closeButton.type = "button";
+closeButton.textContent = "Close cart";
+closeButton.addEventListener("click", () => {
+  cartPanel.hidden = true;
+  cartButton.setAttribute("aria-expanded", "false");
+  cartButton.focus();
+});
+cartPanel.append(closeButton);
 
-  restoreCartFocus(previousFocus);
-  return;
-}
+  if (cart.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = "Your cart is empty.";
+    cartPanel.append(emptyMessage);
+
+    restoreCartFocus(previousFocus);
+    return;
+  }
 
   const list = document.createElement("ul");
   list.className = "cart-items";
@@ -226,8 +259,7 @@ function renderCart() {
     row.className = "cart-item";
 
     const description = document.createElement("p");
-    description.textContent =
-      `${product.name} — ${formatPrice(product.priceCents)} each`;
+    description.textContent = `${product.name} — ${formatPrice(product.priceCents)} each`;
 
     const controls = document.createElement("div");
     controls.className = "cart-item-controls";
@@ -235,7 +267,7 @@ function renderCart() {
     const decrease = createCartButton(
       "−",
       `Decrease quantity of ${product.name}`,
-      () => changeQuantity(product.id, -1)
+      () => changeQuantity(product.id, -1),
     );
 
     const quantity = document.createElement("span");
@@ -244,16 +276,16 @@ function renderCart() {
     const increase = createCartButton(
       "+",
       `Increase quantity of ${product.name}`,
-      () => changeQuantity(product.id, 1)
+      () => changeQuantity(product.id, 1),
     );
 
     const remove = createCartButton(
       "Remove",
       `Remove ${product.name} from cart`,
-      () => removeFromCart(product.id)
+      () => removeFromCart(product.id),
     );
 
-  decrease.dataset.productId = product.id;
+    decrease.dataset.productId = product.id;
     decrease.dataset.action = "decrease";
     increase.dataset.productId = product.id;
     increase.dataset.action = "increase";
@@ -271,12 +303,16 @@ function renderCart() {
   total.textContent = `Total: ${formatPrice(totalCents)}`;
 
   cartPanel.append(list, total);
-   restoreCartFocus(previousFocus);
+  restoreCartFocus(previousFocus);
 }
 
 cartButton.addEventListener("click", () => {
   cartPanel.hidden = !cartPanel.hidden;
   cartButton.setAttribute("aria-expanded", String(!cartPanel.hidden));
+
+  if (!cartPanel.hidden) {
+    cartPanel.querySelector("h2").focus();
+  }
 });
 
 populateCategories();
@@ -284,8 +320,7 @@ searchInput.value = filterState.search;
 categorySelect.value = filterState.category;
 renderFilteredProducts();
 searchInput.disabled = false;
-categorySelect.disabled = false; 
-
+categorySelect.disabled = false;
 
 renderCart();
 cartButton.disabled = false;
